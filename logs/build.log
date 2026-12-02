@@ -1,0 +1,27 @@
+✔ [8565/8568] Built Erdos222.Theorem2 (35s)
+ℹ [8566/8568] Built Erdos222.Audit (8.7s)
+info: Erdos222/Audit.lean:11:0: 'Erdos222.theorem1_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos222/Audit.lean:12:0: 'Erdos222.theorem1_integer_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos222/Audit.lean:13:0: 'Erdos222.theorem1_gap_le_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos222/Audit.lean:14:0: 'Erdos222.theorem1_gap_le_two_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos222/Audit.lean:15:0: 'Erdos222.theorem1_intervening' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos222/Audit.lean:16:0: 'Erdos222.theorem1_candidate_iff_m2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos222/Audit.lean:17:0: 'Erdos222.qSeq_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos222/Audit.lean:18:0: 'Erdos222.qSeq_eventually_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos222/Audit.lean:19:0: 'Erdos222.globalBound_iff_eventuallyNextBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos222/Audit.lean:20:0: 'Erdos222.globalBound_implies_fiveFamilyCondition' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos222/Audit.lean:21:0: 'Erdos222.offFamily_gap_bound_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos222/Audit.lean:22:0: 'Erdos222.offFamily_gap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos222/Audit.lean:23:0: 'Erdos222.theorem2_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos222/Audit.lean:24:0: 'Erdos222.theorem1_czero_shortInterval' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos222/Audit.lean:25:0: 'Erdos222.appendix_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos222/Audit.lean:26:0: 'Erdos222.q0_ratio_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos222/Audit.lean:27:0: 'Erdos222.m_over_root_q0_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos222/Audit.lean:28:0: 'Erdos222.classical_gap_ratio_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos222/Audit.lean:29:0: 'Erdos222.phi_q0_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos222/Audit.lean:30:0: 'Erdos222.family_gap_lt_phi_sub_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos222/Audit.lean:31:0: 'Erdos222.family_gap_lt_phi_sub_five_thirds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos222/Audit.lean:32:0: 'Erdos222.example_2862_interval' depends on axioms: [propext, Quot.sound]
+info: Erdos222/Audit.lean:33:0: 'Erdos222.shiu_conditional_gap_over_m_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8567/8568] Built Erdos222 (118s)
+Build completed successfully (8568 jobs).

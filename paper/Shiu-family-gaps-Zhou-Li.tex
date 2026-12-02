@@ -1,0 +1,328 @@
+% !TeX program = xelatex
+% UTF-8. Compile twice with XeLaTeX (TeX Live with Chinese support).
+\documentclass[UTF8,11pt,a4paper,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[left=26mm,right=26mm,top=23mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={一族两平方和数的后继间距上界},
+  pdfauthor={Yuxuan Zhou and Rundao Li},
+  pdfsubject={Gaps between sums of two squares}}
+\ctexset{section={name={},number=\arabic{section},format=\large\bfseries\raggedright,
+  aftername=\quad,beforeskip=1.6ex plus .3ex,afterskip=.65ex plus .2ex}}
+\renewcommand{\refname}{参考文献}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{.16em}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\linespread{1.07}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{3pt plus 2pt}%
+  \setlength{\belowdisplayshortskip}{5pt plus 2pt minus 1pt}}
+\newcommand{\sums}{\mathcal S}
+\newcommand{\casehead}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries 一族两平方和数的后继间距上界\par}
+\smallskip
+{\large Yuxuan Zhou\textsuperscript{1}\qquad Rundao Li\textsuperscript{2}\par}
+{\small \textsuperscript{1}Anhui Normal University\par
+\textsuperscript{2}Southwestern University of Finance and Economics\par}
+\end{center}
+
+\noindent\textbf{摘要}\quad
+设 $m$ 为正偶数，$u=m(m+2)/2$，$q=u^2+m^2$。Jameson 留下的问题是，是否存在任意大的 $m$，使 $q$ 与经典候选 $q+2m+1$ 在两平方和数中相邻。Wu 的计算检验了偶数 $4\le m\le8000$。本文证明，对每个偶数 $m\ge4$，两端点之间均有另一个两平方和数，故后继间距至多为 $2m$。同一构造进一步将上界降至 $m$。唯一相邻的端点为 $20$ 和 $25$。对于完整序列 $q_k$，记 $b_k=q_{k+1}-q_k$。我们证明，$b_k<2\sqrt2\,(q_k+1)^{1/4}-5/3$ 对所有充分大的 $k$ 成立，当且仅当在五列给定的起点 $q_k=Q_c(m)$ 上，对每个 $c=0,1,2,3,4$ 及所有充分大的允许参数 $m$ 均有 $b_k\le2m$。上述结果解决了 $q=Q_0(m)$ 的情形。
+
+\smallskip
+\noindent\textbf{关键词}\quad 两平方和数；后继间距；格点；短区间
+
+\begin{center}
+{\large\bfseries Gaps following sums of two squares in a family of Shiu\par}
+\end{center}
+\noindent\textbf{Abstract.}\quad
+Let $m$ be a positive even integer, $u=m(m+2)/2$, and $q=u^2+m^2$. Jameson left open whether the classical candidate $q+2m+1$ can be the next sum of two squares after $q$ for arbitrarily large $m$. Wu found an intervening sum for every even $m$ from $4$ to $8000$. We prove that such a sum exists for every even $m\ge4$. This bounds the gap by $2m$, and the construction sharpens the bound to $m$. The only consecutive pair of such endpoints is $(20,25)$. For the full sequence $q_k$ of sums of two squares, write $b_k=q_{k+1}-q_k$. The eventual bound $b_k<2\sqrt2\,(q_k+1)^{1/4}-5/3$ holds if and only if $b_k\le2m$ for all sufficiently large admissible $m$ on each of five explicit sequences $q_k=Q_c(m)$, $0\le c\le4$. Our result settles $c=0$.
+
+\smallskip
+\noindent\textbf{Keywords.}\quad Sums of two squares, consecutive gaps, lattice points, short intervals
+
+\section{经典候选与实际后继}
+将两平方和数的集合 $\sums=\{x^2+y^2:x,y\in\mathbb Z_{\ge0}\}$ 按数值排列，同一个数的不同表示只计一次。记
+\[
+ 0=q_0<q_1<q_2<\cdots,\qquad b_k=q_{k+1}-q_k .
+\]
+记 $N(r)$ 为以原点为圆心、半径为 $r$ 的闭圆盘内的格点数。它在各个正半径 $r_k=\sqrt{q_k}$ 处跳跃，在每个 $[r_k,r_{k+1})$ 上取常值。相邻跳跃半径之间的开圆环不含格点，其厚度为 $r_{k+1}-r_k$，面积为 $\pi b_k$。这给出了从格点计数研究 $b_k$ 的几何动机。Erdős \cite[问题~15]{erdos} 曾问，能否将经典上界 $O(q_k^{1/4})$ 改进为 $o(q_k^{1/4})$。本文考察一列具体起点。对正偶数 $m$，令
+\begin{equation}
+ u=\frac{m(m+2)}{2},\qquad Q_0(m)=u^2+m^2,\qquad q=q_k=Q_0(m).
+ \label{eq:family}
+\end{equation}
+这里 $m$ 是族参数，$k$ 由 $Q_0(m)$ 在完整序列中的位置确定。由 $2u+1=(m+1)^2$ 可见，将 $(u,m)$ 的纵坐标加一，或取下一个轴上格点 $(u+1,0)$，所得平方范数相同：
+\begin{equation}
+ u^2+(m+1)^2=(u+1)^2=q+2m+1 .
+ \label{eq:coincidence}
+\end{equation}
+
+若固定 $m$ 而允许 $u$ 变化，Shiu \cite[第~259~页]{shiu13} 已证明有无穷多个正整数 $u$ 使 $u^2+m^2$ 与 $u^2+(m+1)^2$ 在 $\sums$ 中相邻。
+Jameson \cite[第~503~页末段]{jam} 取奇数 $v$ 使 $v^2=2u+1$，再从 $u^2+(v-1)^2$ 向后寻找两平方和数。令 $v=m+1$ 就得到式~\eqref{eq:family}。他指出，$20$ 的后继确实是 $25$，而在 $160$ 和经典候选 $169$ 之间已有 $162=9^2+9^2$ 与 $164=10^2+8^2$。该文末段留下的可能性是：是否存在任意大的族内起点，使式~\eqref{eq:coincidence} 的候选就是后继？Shiu \cite[定理~2(ii)、式~(16)]{shiu19} 用同一族说明两种经典候选在四次根估计中的局限。
+
+Wu 在 2026 年 8 月 17 日的公开计算记录 \cite{wu} 中报告，对每个偶数 $4\le m\le8000$，在 $q$ 和 $q+2m+1$ 之间均找到了两平方和数。由于这些数是整数，这恰好说明在所验范围内 $b_k\le2m$。下面的定理把这个结论推广到全族，同时把搜索区间的长度从 $2m$ 缩短到 $m$。
+
+\clearpage
+\casehead{定理 1（起点 $Q_0(m)$ 的后继间距）。}
+对每个偶数 $m\ge4$，以式~\eqref{eq:family} 确定 $q=q_k$。则 $q$ 与 $q+2m+1$ 之间总有另一个两平方和数，故 $b_k\le2m$。更精确地，
+\begin{equation}
+ \sums\cap(q,q+m]\ne\varnothing,\qquad b_k\le m .
+ \label{eq:main}
+\end{equation}
+在正偶数参数中，只有 $m=2$ 时式~\eqref{eq:coincidence} 给出的数等于 $q_{k+1}$，此时 $q_k=20$，$q_{k+1}=25$。
+
+证明的关键是把格点平方范数与 $q$ 的差写成完全平方，并在该差为零时另构一个格点。第~\ref{sec:reduction}~节说明 $Q_0(m)$ 与全局估计的关系。
+
+\section{定理 1 的证明}
+令 $g$ 为非负整数。考虑纵坐标为 $mg$、横坐标为 $u-t$ 的格点，
+取 $t=g^2-2$。由 $q=u^2+m^2$ 及 $2u=m^2+2m$，有
+\begin{align*}
+ (u-t)^2+(mg)^2-q
+ &=t^2-2ut+m^2(g^2-1)\\
+ &=t^2+(m^2-2u)t+m^2=(t-m)^2 .
+\end{align*}
+因此对任意这样的 $g$，都有
+\begin{equation}
+ (u+2-g^2)^2+(mg)^2=q+(m+2-g^2)^2 .
+ \label{eq:square}
+\end{equation}
+任一坐标若为负数，取绝对值即可得到 $\sums$ 定义中的表示。
+
+\casehead{（一）$m+2$ 不是平方数。}
+令 $a=\lfloor\sqrt{m+2}\rfloor$，在 $a^2$ 与 $(a+1)^2$ 中选取离
+$m+2$ 较近的一个，记为 $g^2$，并令 $r=|m+2-g^2|$。
+两端到 $m+2$ 的距离为正整数，且其和为 $2a+1$，所以较小者
+$r$ 满足 $1\le r\le a$。同时 $r\le m+2-a^2$，因而
+\[
+ r^2+r\le a^2+r\le m+2 .
+\]
+若 $r=1$，显然 $r^2\le m$；若 $r\ge2$，则 $r^2\le m+2-r\le m$。
+由式~\eqref{eq:square}，$q+r^2$ 是 $(q,q+m]$ 中的两平方和数。
+
+\casehead{（二）$m+2=g^2$。}
+此时式~\eqref{eq:square} 给出 $q=X^2+Y^2$，其中
+\[
+ X=u-m=\frac{m^2}{2},\qquad Y=mg .
+\]
+沿整数方向 $(2,-g)$ 平移这个格点。由于 $2X-gY=-2m$ 且
+$4+g^2=m+6$，任意整数 $v$ 均满足
+\begin{align*}
+ (X+2v)^2+(Y-vg)^2-q
+ &=2v(2X-gY)+(4+g^2)v^2\\
+ &=mv(v-4)+6v^2.
+\end{align*}
+取 $v=4$ 即消去含 $m$ 的项，得到
+\begin{equation}
+ \left(\frac{m^2}{2}+8\right)^2+\bigl(g(m-4)\bigr)^2=q+96 .
+ \label{eq:96}
+\end{equation}
+当 $m\ge96$ 时，$q+96\in(q,q+m]$。当 $4\le m<96$ 时，
+$g$ 是偶数，只可能为 $4,6,8$。相应三项的平方表示如下：
+\[
+\begin{array}{r@{\qquad}r@{\qquad}l}
+\toprule
+m & q & \multicolumn{1}{c}{S\in(q,q+m]}\\
+\midrule
+14&12\,740     &q+5=107^2+36^2\\
+34&375\,700    &q+1=599^2+130^2\\
+62&3\,940\,100 &q+5=1968^2+259^2\\
+\bottomrule
+\end{array}
+\]
+最后，在 $m=2$ 时直接枚举不超过 $25$ 的平方数可知，$20$ 与 $25$
+之间没有两平方和数。定理得证。
+
+\clearpage
+\section{Shiu 所考察起点上的四次根估计}
+Bambah 与 Chowla \cite{bc} 证明，对每个 $\alpha>2\sqrt2$ 及所有充分大的整数 $n$，$[n,n+\alpha n^{1/4})$ 中有两平方和数。有关初等推导见 Shiu \cite{shiu13,shiu19,shiu24}。为比较首项系数固定为 $2\sqrt2$ 时的加法常数，采用 Shiu \cite[式~(4)]{shiu19} 的记号，设
+\[
+ \Phi(n)=2\sqrt2\,n^{1/4},\qquad n\le S<n+\Phi(n)-A,\quad S\in\sums .
+\]
+在 $n=q_k+1$ 处，满足 $S\ge n$ 的最小两平方和数为 $q_{k+1}$，所以该区间有解等价于
+\begin{equation}
+ b_k<\Phi(q_k+1)+1-A .
+ \label{eq:gap-target}
+\end{equation}
+Uchiyama \cite{uch} 与 Jameson \cite[定理~2]{jam} 的估计在这一记号下分别给出 $A=1$ 与 $A=2$；Shiu \cite[定理~2(i)]{shiu19} 用两种经典候选证明了后一个结果。
+
+对起点 $Q_0(m)$，直接展开有
+\[
+ 4(Q_0(m)+1)-(m+1)^4=2(m-1)^2+1>0 .
+\]
+故 $\Phi(Q_0(m)+1)>2m+2$。如 Shiu 对该族的估计及 Wu 的记录所示 \cite{shiu19,wu}，即使只用定理~1 的弱式 $b_k\le2m$，也已有
+\[
+ b_k\le2m<\Phi(q_k+1)-2<\Phi(q_k+1)-\tfrac53 .
+\]
+取 $b_k<\Phi(q_k+1)-2$ 即得该族上的 $A=3$，合并两步则得到下节全局目标 $A=8/3$ 在该族上的结论。定理~1 的强式还给出另一项比较：由于 $u>m^2/2$，
+\[
+ b_k\le m<\sqrt2\,q_k^{1/4}.
+\]
+沿本族 $q_k/m^4\to1/4$，故将经典候选间距 $2m+1$ 与新上界 $m$ 分别除以 $q_k^{1/4}$，所得极限依次为 $2\sqrt2$ 和 $\sqrt2$。
+
+在假设 $H$ 下，将 $n=q_k+1$ 代入 Shiu \cite[第~2~页，定理~1]{shiu19} 的估计，结合上述极限即得沿 $q_k=Q_0(m)$ 的渐近界 $b_k=o(m)$。本文则无条件地证明，对每个偶数 $m\ge4$，均有 $b_k\le2m$，并进一步得到 $b_k\le m$。
+
+以 Shiu \cite[第 5 节]{shiu19} 考察的 $m=2862$ 为例，
+$m+2=2864$ 到 $53^2$ 和 $54^2$ 的距离分别为 $55$ 和 $52$。
+式~\eqref{eq:square} 取 $g=54$ 即给出
+\[
+ 4\,095\,470^2+154\,548^2=q+52^2=q+2704 .
+\]
+
+\section{全局间距上界与五类起点上的短区间条件}\label{sec:reduction}
+
+对 $c\in\{0,1,2,3,4\}$，取与 $c$ 同奇偶的正整数 $m$，令
+\begin{equation}
+ u_c(m)=\frac{m^2+2m+c}{2},\qquad Q_c(m)=u_c(m)^2+m^2 .
+ \label{eq:five-families}
+\end{equation}
+奇偶条件保证 $u_c(m)$ 为整数，故 $Q_c(m)\in\sums$。给定 $c$ 和 $m$，下标 $k$ 由
+$q_k=Q_c(m)$ 确定。
+
+\casehead{定理 2（全局间距上界的充要条件）。}
+固定实数 $2<A\le 8/3$。下列两条等价。
+\begin{enumerate}
+\item 存在 $K$，使每个 $k\ge K$ 都有 $b_k<\Phi(q_k+1)+1-A$。
+\item 存在 $M$，使每个 $c\in\{0,1,2,3,4\}$ 和每个与 $c$ 同奇偶的整数
+$m\ge M$ 都满足
+\[
+ \sums\cap\bigl(Q_c(m),Q_c(m)+2m\bigr]\ne\varnothing .
+\]
+\end{enumerate}
+当 $A=8/3$ 时，第一条即 $b_k<\Phi(q_k+1)-5/3$。定理~1 已给出
+$c=0$ 的结论。因此要得到这一全局估计，余下的问题恰是对 $c=1,2,3,4$ 分别证明第二条。
+
+\clearpage
+\casehead{证明。}
+对正整数 $n$，写 $G(n)=\min\{S-n:S\in\sums,\ S\ge n\}$。
+在 $n=q_k+1$ 处有 $G(n)=b_k-1$。先证明，对所有充分大的 $n$，只要 $n$ 不具有 $Q_c(m)+1$ 的形式（$0\le c\le4$，$m$ 与 $c$ 同奇偶），便有 $G(n)<\Phi(n)-8/3$。
+
+取 $u=\lfloor\sqrt n\rfloor$，$m=\lfloor\sqrt{n-u^2}\rfloor$。
+记 $H(n)=\min\{u^2+\lceil\sqrt{n-u^2}\rceil^2,(u+1)^2\}-n$，从而 $G(n)\le H(n)$。若 $n-u^2=m^2$，则 $G(n)=H(n)=0$。否则写成
+\[
+ n=u^2+m^2+\ell,\qquad 1\le\ell\le2m,\qquad d=2u-m^2\ge\ell.
+\]
+此时两个经典候选为 $u^2+(m+1)^2$ 与 $(u+1)^2$。在每段的首项（阶梯顶点）$n_0=u^2+m^2+1$
+处，$h=H(n_0)=\min(2m,d)$，且 $H(n)=h-(\ell-1)$。两候选的比较见
+Jameson \cite[第 501--502 页]{jam}；阶梯顶点的公式见 Shiu \cite[式 (13)、定理 2(i)]{shiu19}。
+为保留严格号，由 $m\ge h/2$ 和 $d\ge h$ 得
+\[
+ 64n_0=16(m^2+d)^2+64m^2+64
+ \ge (h+2)^4+8(h-2)^2+16 .
+\]
+于是 $h<\Phi(n_0)-2$。若 $\ell\ge2$，便有
+$G(n)\le h-1<\Phi(n)-3$。以下只需考察 $n=n_0$。
+
+若 $m\le21$，则 $G(n)\le2m\le42$，而 $n\ge65\,536$ 时
+$\Phi(n)-8/3\ge32\sqrt2-8/3>42$。现设 $m\ge22$。固定 $m$，在顶点处有
+\begin{equation}
+ \left(\frac{\Phi(n)}2\right)^4=(m^2+d)^2+4m^2+4 .
+ \label{eq:vertex-fourth}
+\end{equation}
+
+\casehead{情形一\quad $d\le2m-1$。}
+由式~\eqref{eq:vertex-fourth}，$\Phi(n)>2\sqrt{m^2+d}$。函数
+$2\sqrt{m^2+d}-d$ 随 $d\ge1$ 严格递减。在右端点，
+\[
+ m^2+2m-1-(m+5/6)^2=m/3-61/36>0 .
+\]
+故 $\Phi(n)-d>2(m+5/6)-(2m-1)=8/3$，轴上候选给出所需估计。
+
+\casehead{情形二\quad $2m+5\le d\le 8m/3$。}
+取格点 $(u-3,2m+2)$，以 $S$ 记其平方范数。展开得
+\[
+ S-(n-1)=8m-3d+13,\qquad
+ 13\le S-(n-1)\le 2m-2 .
+\]
+因此 $S\ge n$，并且 $G(n)\le S-n\le2m-3<\Phi(n)-3$。
+最后一个严格号来自 $\Phi(n)>2\sqrt{m^2+d}>2m$。
+这一覆盖使用了具体移位 $(u,m+1)\mapsto(u-3,2m+2)$；
+一般的两坐标移位形式见 Shiu \cite[式 (8)]{shiu19}。
+
+\casehead{情形三\quad $d\ge8m/3$。}
+式~\eqref{eq:vertex-fourth} 的右边随 $d$ 递增。在实端点 $d=8m/3$，
+\[
+ (m^2+8m/3)^2+4m^2+4-(m+4/3)^4
+   =\frac4{81}(9m^2-192m+17)>0
+\]
+对 $m\ge22$ 成立。这给出 $\Phi(n)>2m+8/3$，所以当前列候选的
+超出量 $2m$ 已满足目标。
+
+三段合在一起，余下的整数 $d$ 只能为 $2m+c$，$0\le c\le4$。
+由 $d=2u-m^2$，有 $m$ 与 $c$ 同奇偶，且 $n-1=Q_c(m)$。
+因此，除上述 $Q_c(m)+1$ 外，两个经典候选与情形二中的移位格点已给出所需估计。
+
+\casehead{短区间条件的必要性。}
+对式~\eqref{eq:five-families} 的每个 $c$，有
+\begin{equation}
+ 4(Q_c(m)+1)-(m+1)^4
+ =2(m-1)^2+1+2c(m^2+2m)+c^2 .
+ \label{eq:family-expansion}
+\end{equation}
+右边严格为正，且一致地为 $O(m^2)$。取四次根，由四次方差分解得
+$\Phi(Q_c(m)+1)=2m+2+O(m^{-1})$。若第一条成立，对充分大的允许参数有
+$b_k<2m+3-A+O(m^{-1})<2m+1$，其中用到了 $A>2$。
+由 $b_k$ 的整数性可得 $b_k\le2m$。由于 $c$ 只有五个取值，取各阈值的最大值即可得到与 $c$ 无关的 $M$。
+
+\casehead{短区间条件的充分性。}
+取充分大的 $n=q_k+1$。若 $q_k$ 不在式~\eqref{eq:five-families} 所列序列中，前面的估计给出 $G(n)<\Phi(n)-8/3$。
+若 $q_k=Q_c(m)$，略去 $m<M$ 的有限个起点后，第二条给出 $b_k\le2m$。又由式~\eqref{eq:family-expansion}，
+$\Phi(n)>2m+2$，故此时 $b_k\le2m<\Phi(n)-2$。
+两者合并即得 $b_k<\Phi(n)+1-A$。证毕。
+
+\clearpage
+\section*{附记\quad 满足短区间条件的参数等差数列}
+对于定理~2 中余下的 $c=1,2,3,4$，可以把 $c=0$ 时的一种有理平方和构造延伸到每个 $c$，分别找出一个满足短区间条件的参数等差数列。
+
+取 $t=m+1$，$R=u_c(m)+1$，则 $2R=t^2+c+1$，且 $R^2-Q_c(m)=2m+c+1$。展开得
+\[
+ S=\left(R-\frac{1}{25}\right)^2+
+     \left(\frac{t}{5}-\frac{2}{25}\right)^2
+   =R^2-\frac{4(t+1)+5c}{125}.
+\]
+在 $c=0$ 时，$125\mid(t+1)$ 即可使 $S$ 为整数。对任意 $c\in\{0,1,2,3,4\}$，令
+\[
+ m=125h+30c-2,\qquad h\ge1,\qquad 2\mid(h-c).
+\]
+此时 $m$ 与 $c$ 同奇偶，且上式给出 $S=Q_c(m)+2m+1-4h$。由 $1\le4h<2m+1$ 得 $Q_c(m)<S\le Q_c(m)+2m$。又因
+$625S=(25R-1)^2+(5t-2)^2$，而 $625=5^4$，$S$ 的素因子中所有除以 $4$ 余 $3$ 的素数均以偶次出现。由两平方和定理 \cite[性质 (E4)]{jam}，$S\in\sums$。因而，对每个固定的 $c=1,2,3,4$，上述公差为 $250$ 的参数数列均满足定理~2 的短区间条件。
+
+\section*{作者贡献与 AI 工具使用说明}
+Yuxuan Zhou 从圆盘格点计数函数的常值区间出发，提出考察相邻跳跃半径间的圆环，选定 $b_k$ 为研究对象，并将 $A=8/3$ 的全局估计列为研究目标。他与 Rundao Li 讨论了定理~2 的充要关系，并提出需要说明指定序列以外的起点如何得到控制。两人随后集中研究 $c=0$ 的情形。这项工作由 Yuxuan Zhou 组织，他将对每个偶数 $m\ge4$ 证明 $b_k\le2m$ 确定为本文的主要问题，并将 $b_k\le m$ 作为这一结果的定量加强。
+
+OpenAI 的 ChatGPT 参与了格点构造、代数推导、证明的形成和稿件撰写。Rundao Li 使用了 Anthropic 的 Claude，其用途仅为核验定理~1 中 $b_k\le m$ 的证明。
+
+\begin{thebibliography}{9}
+\small
+\bibitem{bc} R. P. Bambah and S. Chowla.
+\href{https://insa.nic.in/writereaddata/UpLoadedFiles/PINSA/Vol13_1947_2_Art05.pdf}{On numbers which can be expressed as a sum of two squares}.
+\emph{Proc. Nat. Inst. Sci. India} \textbf{13} (1947), 101--103.
+\bibitem{erdos} P. Erdős.
+\href{https://doi.org/10.1307/mmj/1028997963}{Some unsolved problems}.
+\emph{Michigan Math. J.} \textbf{4} (1957), 291--300.
+\bibitem{uch} S. Uchiyama.
+\href{https://hdl.handle.net/2115/56058}{On the distribution of integers representable as a sum of two $h$-th powers}.
+\emph{J. Fac. Sci. Hokkaido Univ. Ser. I, Math.} \textbf{18} (1965), 124--127.
+\bibitem{shiu13} P. Shiu.
+\href{https://doi.org/10.1017/S0025557200005842}{The gaps between sums of two squares}.
+\emph{Math. Gaz.} \textbf{97} (2013), 256--262.
+\bibitem{jam} G. J. O. Jameson.
+\href{https://doi.org/10.1017/mag.2019.114}{More on the gaps between sums of two squares}.
+\emph{Math. Gaz.} \textbf{103} (2019), 499--503.
+\bibitem{shiu19} P. Shiu.
+\href{https://math.colgate.edu/~integers/t48/t48.pdf}{On a result of Bambah and Chowla}.
+\emph{Integers} \textbf{19} (2019), Paper A48, 1--6.
+\bibitem{shiu24} P. Shiu.
+\href{https://doi.org/10.1007/978-3-031-63814-5_6}{Sums of Squares}.
+In \emph{Number Theory with Computations}, Springer, Cham, 2024, 145--166.
+\bibitem{wu} S. Wu (wustep/maths).
+\emph{Attack log --- a smaller constant in the two-squares gap}.
+2026-08-17，条目 “Shiu family is occupied”，
+\href{https://github.com/wustep/maths/blob/fda05fe69e399289993ed493a6dc5b9e8d511a53/problems/two-squares-gap/ATTACK.md\#L105-L111}{GitHub 提交 \texttt{fda05fe}，第 105--111 行}。
+\end{thebibliography}
+\end{document}
